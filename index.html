@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>一起暈船吧，姊妹！</title><link rel="icon" id="fav">
+<style>
+:root{--bg:#0d0820;--card:#1a1235;--ink:#eee9ff;--a:#b36bff;--b:#5ecbff;--me:#5b33a8;--r:16px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Noto Sans TC",sans-serif;padding:env(safe-area-inset-top) 12px 90px}
+.stars{position:fixed;inset:0;z-index:-1;pointer-events:none;color:var(--b)}.stars i{position:absolute;font-style:normal;animation:tw 4s infinite}@keyframes tw{50%{opacity:.1}}
+body.diary{--line:#ffb3c6;--on:#fff;background-image:repeating-linear-gradient(0deg,#ffb3c622 0 16px,transparent 16px 32px),repeating-linear-gradient(90deg,#ffb3c622 0 16px,transparent 16px 32px)}
+.diary .stars{display:none}.diary .p{text-shadow:0 1px 2px #7a1f3a;font-weight:800}
+body.y2k{--line:#ff1e8e;--on:#fff;background-image:radial-gradient(1px 1px at 13px 21px,#fff7,transparent),conic-gradient(#ffffff0b 25%,transparent 0 50%,#ffffff0b 0 75%,transparent 0);background-size:90px 90px,32px 32px}
+.y2k :is(section>div:not(.seg,#oA,#oB),#oA>div),.y2k .box{box-shadow:0 0 12px #ff1e8e66}.y2k button{background:#e2e2e8;color:#000;border-color:#e2e2e8}.y2k .p,.y2k nav .on{background:var(--a);color:#fff;border-color:var(--a)}.y2k nav button{background:transparent;color:var(--ink);border:0}.y2k nav .on{background:var(--a)}.y2k h2:before{content:"★ ";color:var(--a)}.y2k h2:after{content:" ✦";color:var(--a)}
+body.space{--line:#b8b5ff4d;--on:#0b0a14;background-image:linear-gradient(160deg,transparent,#1e1b38 45%,#2d1f3d);background-attachment:fixed}
+.space :is(section>div:not(.seg,#oA,#oB),#oA>div),.space .box{background:color-mix(in srgb,var(--card) 6%,transparent);backdrop-filter:blur(10px)}
+main{max-width:720px;margin:auto}h1{font-size:1.45rem;display:flex;gap:10px;align-items:center;line-height:1.3}h1 svg{width:64px;flex:none}h2{font-size:1.1rem;margin:0 0 8px}
+section{display:none}section.on{display:block}
+:is(section>div:not(.seg,#oA,#oB),#oA>div),.box{background:var(--card);border:1.5px dashed var(--line);border-radius:22px;padding:16px;margin-bottom:14px;position:relative}
+.y2k :is(section>div:not(.seg,#oA,#oB),#oA>div),.y2k .box{border-style:solid;border-radius:10px}.space :is(section>div:not(.seg,#oA,#oB),#oA>div),.space .box{border-style:solid}
+input,textarea,select,button{font:inherit;color:var(--ink);border-radius:14px;border:1.5px solid var(--line);background:transparent;padding:8px 12px;max-width:100%}
+textarea,.w{width:100%}select option{background:var(--bg)}::placeholder{color:var(--ink);opacity:.6}
+button{cursor:pointer}button:active{transform:scale(.95)}button:focus-visible{outline:3px solid var(--a)}
+.p{background:linear-gradient(135deg,var(--a),var(--b));color:var(--on);font-weight:700;border-color:transparent}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--bg);border-top:1.5px solid var(--line);padding:6px 2px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;flex:1;max-width:120px;padding:8px 0;font-size:.8rem}nav .on{background:linear-gradient(135deg,var(--a),var(--b));color:var(--on)}
+.glow{animation:fl .8s,gw 1.6s}@keyframes gw{35%{box-shadow:0 0 36px 8px var(--a)}}
+small{opacity:.8}.y2k button.av{background:var(--bg);color:var(--ink);border:0}.y2k button.av.ring{background:conic-gradient(#f9ce34,#ee2a7b,#6228d7,#f9ce34)}
+.suck{animation:suck 1.1s ease-in forwards}@keyframes suck{to{transform:scale(0) rotate(900deg);opacity:0;filter:blur(8px)}}
+.hole{height:0;margin:auto;width:110px;border-radius:50%;background:radial-gradient(#000 45%,var(--a),transparent 72%);transition:.3s}.hole.on{height:110px}
+.shake{animation:sh .45s}@keyframes sh{20%,60%{transform:translate(-9px,3px) rotate(-2deg)}40%,80%{transform:translate(9px,-3px) rotate(2deg)}}
+.stamp{position:absolute;right:12px;top:8px;border:4px double #e0344b;color:#e0344b;font-weight:900;font-size:1.5rem;padding:0 10px;transform:rotate(-14deg);animation:st .3s ease-in}
+@keyframes st{from{transform:scale(3) rotate(8deg);opacity:0}}.peel{animation:pl .7s forwards}@keyframes pl{to{transform:translate(40px,120px) rotate(70deg);opacity:0}}
+.flip{animation:fl .6s}@keyframes fl{from{transform:rotateY(90deg)}}
+#tube{width:150px;height:200px;margin:20px auto;position:relative;cursor:pointer}
+#tube i{position:absolute;bottom:60px;width:12px;height:130px;background:#d9b98a;border-top:22px solid var(--a);border-radius:5px}
+#tube b{position:absolute;bottom:0;width:100%;height:120px;border-radius:12px 12px 40px 40px;background:linear-gradient(90deg,var(--me),var(--a),var(--me));display:grid;place-items:center;font-size:2.2rem;color:#fff}
+#tube.go{animation:sh .3s 4}#tube.go i{animation:jp .25s infinite alternate}#tube i:nth-child(odd){animation-delay:.1s}@keyframes jp{to{margin-bottom:24px}}
+.av{color:var(--ink);width:56px;height:56px;border-radius:50%;padding:3px;border:0;font-size:1.6rem;background:var(--bg)}.ring{background:conic-gradient(#f9ce34,#ee2a7b,#6228d7,#f9ce34)}
+.av span{display:block;background:var(--bg);border-radius:50%;line-height:50px}
+#chat{height:300px;overflow:auto;display:flex;flex-direction:column;gap:6px;background:center/cover var(--bg);border-radius:12px;padding:10px}
+.m{align-self:flex-end;background:var(--me);color:#fff;border-radius:18px 18px 4px 18px;padding:6px 12px;max-width:80%;white-space:pre-wrap;overflow-wrap:anywhere}.m img{max-width:100%;display:block}.rd{align-self:flex-end;font-size:.75rem;opacity:.7}
+#story{position:fixed;inset:0;background:#000;color:#fff;z-index:20;display:none;place-items:center;padding:20px}#story.on{display:grid}
+#story img{max-width:100%;max-height:75vh}#bars{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:4px}
+#bars i{flex:1;height:3px;background:#fff4}#bars i.d{background:#fff}#bars i.c{background:linear-gradient(90deg,#fff 50%,#fff4 0) 100%/200%;animation:bar 4s linear forwards}@keyframes bar{to{background-position:0}}
+svg{width:100%}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+h1{padding:18px 14px;margin:12px 0 16px;border:1.5px solid var(--line);border-radius:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 38%,var(--bg)),color-mix(in srgb,var(--b) 18%,var(--bg)));box-shadow:0 8px 0 color-mix(in srgb,var(--a) 30%,transparent),0 14px 28px #0004}
+.bh{width:170px;height:170px;margin:0 auto 16px;position:relative;display:grid;place-items:center}
+.bh:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--a),transparent,var(--b),transparent,var(--a));filter:blur(5px);animation:spin 5s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.bh .core{position:relative;width:124px;height:124px;border-radius:50%;overflow:hidden;background:#000}.core>*{width:100%;height:100%;object-fit:cover}
+.gulp{animation:sh .45s 2,gw 1s;border-radius:50%}
+.fly{position:fixed;z-index:15;overflow:hidden;padding:10px;border-radius:14px;background:var(--me);color:#fff;pointer-events:none}
+.avw{position:relative;display:inline-block}.seal{position:absolute;left:-10px;top:14px;transform:rotate(-20deg);border:3px double #e0102b;border-radius:6px;color:#e0102b;background:#fffd;font-weight:900;font-size:.85rem;white-space:nowrap;padding:0 4px;pointer-events:none;animation:st .3s ease-in}
+nav button,nav .on,.y2k nav button,.y2k nav .on{background:transparent;border:0;color:var(--ink);font-size:.72rem}
+.ic{display:grid;place-items:center;width:42px;height:42px;margin:auto;border-radius:50%;font-style:normal;font-size:1.6rem;transition:.2s}.ic img{width:100%;height:100%;object-fit:contain}
+nav .on .ic{transform:scale(1.18) rotate(-9deg);box-shadow:0 0 0 2px var(--a),0 0 14px var(--a)}
+input:disabled,button:disabled{opacity:.45}
+.seg{display:flex;gap:6px;margin-bottom:12px}.seg button{flex:1}
+.dm{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.dm .go{flex:1;min-width:0;text-align:left;border:0;background:transparent;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin:8px 0}.cal button{border:0;background:transparent;color:var(--ink);padding:2px 0}.cal i{display:block;width:34px;height:34px;line-height:34px;margin:auto;border-radius:50%;font-style:normal}.cal .sel i{background:var(--a);color:var(--on);font-weight:700}.cal b{display:block;width:6px;height:6px;margin:2px auto;border-radius:50%}.cal .has b{background:var(--a)}
+.th{display:inline-block;width:72px;height:72px;object-fit:cover;border-radius:10px;margin:4px}
+#paper{position:fixed;inset:0;z-index:12;background:var(--bg);display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));animation:up .35s ease-out;transform-origin:bottom}#paper[hidden],#list[hidden]{display:none}@keyframes up{from{transform:translateY(40%) scale(.8);opacity:0}}
+#nt{flex:1;width:100%;resize:none;border:0;line-height:32px;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-attachment:local;border-radius:0}
+#oB[hidden],#apm[hidden]{display:none}
+.shelves{box-shadow:inset 0 0 40px color-mix(in srgb,var(--a) 25%,transparent)}
+.tagp{display:inline-block;padding:4px 14px;margin:6px 0;border:2px double #b8912f;border-radius:6px;background:linear-gradient(135deg,#fff3c4,#e7c566);color:#3d2a05;font-weight:700;font-size:.9rem;box-shadow:0 3px 8px #0005}
+.plank{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;min-height:120px;padding:18px 6px 0;margin-bottom:22px;background:radial-gradient(ellipse at bottom,color-mix(in srgb,var(--a) 30%,transparent),transparent 70%);border-bottom:12px solid color-mix(in srgb,var(--a) 65%,var(--bg));border-radius:4px;box-shadow:0 12px 14px -6px #0008,inset 0 -3px 0 #fff8}
+button.ap,.y2k button.ap{border:0;background:transparent;color:var(--ink);padding:0;min-width:0}.ap svg{width:88px;max-width:100%;display:block;margin:auto;filter:drop-shadow(0 7px 4px #0007)}
+.ap span{display:block;margin:0 4px -8px;position:relative;top:14px;font-size:.75rem;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.jig svg{animation:jig .45s}@keyframes jig{35%{transform:scale(1.25) rotate(-8deg)}70%{transform:scale(1.1) rotate(7deg)}}
+#apm{position:fixed;inset:0;z-index:14;background:#0009;display:grid;place-items:center;padding:16px;overflow:auto}
+#apm>div{width:100%;max-width:420px;background:var(--bg);border:2px solid var(--a);border-radius:22px;padding:18px;animation:fl .4s}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.pk button.ap{border:2px solid transparent}.pk button.sel{border-color:var(--a);border-radius:14px}
+#apm .ap>svg{width:150px}</style></head><body class="diary"><div class="stars" id="stars"></div><main>
+<h1><span id="logo" style="display:contents"></span>一起暈船吧，姊妹！</h1>
+
+<section id="t0" class="on">
+<div><h2>腦內小劇場</h2><div class="bh" id="hole"><div class="core" id="core"></div></div><textarea id="worry" rows="3" placeholder="現在一直在想的是什麼？"></textarea>
+<div class="row"><button class="p" data-a="burn">丟進黑洞</button><button data-a="park">放進借放區</button><label><small>解鎖方式</small> <select id="mode"><option value="time">指定時間</option><option value="hand">手動領回</option></select></label><input type="time" id="when" value="22:00"></div>
+<p>今日放下 <b id="today">0</b> 次</p></div>
+<div id="anchor"></div>
+<div><h2>情緒保險箱</h2><small>先寄放，想清楚再決定去留。</small></div><div id="vault" style="background:none;padding:0"></div>
+</section>
+
+<section id="t1"><div style="text-align:center">
+<div class="row" style="justify-content:center"><button data-a="qm" data-i="boat">暈船模式：求下船籤</button><button data-a="qm" data-i="up">清醒模式：求上進籤</button></div>
+<div id="tube" data-a="draw"></div><button class="p" data-a="draw">搖一搖抽籤</button><div id="slip"></div></div>
+<div><h2>私房籤詩庫</h2><textarea id="qt" rows="2" placeholder="收藏一句金句"></textarea><div class="row"><select id="qm"><option value="boat">下船籤筒</option><option value="up">上進籤筒</option></select><button data-a="qadd">新增</button></div><div id="qlist"></div></div></section>
+
+<section id="t2"><div class="seg"><button data-a="sub" data-i="A">💬 跟寶貝報備</button><button data-a="sub" data-i="B">📓 愛你的每一天😘</button></div>
+<div id="subA"><div id="list"><h2 id="slogan" style="text-align:center"></h2><div class="row" id="filters"></div><div class="row" id="addf" hidden><input id="pn" placeholder="名字" size="8"><select id="pt"><option>曖昧中</option><option>單戀</option><option>觀察中</option></select><input id="pa" placeholder="頭像 emoji" size="8"><button class="p" data-a="padd">新增</button></div><div id="people"></div></div>
+<div id="room" hidden><button data-a="back">‹ 返回列表</button><div class="row" id="rhead"></div><div id="chat"></div><p id="pnote"></p>
+<div class="row"><input id="msg" placeholder="說給樹洞聽（不會送給對方）" style="flex:1"><button class="p" data-a="send">送出</button></div>
+<div class="row"><label>📷 照片 <input type="file" accept="image/*" id="photo"></label><label><input type="checkbox" id="seen"> 3 秒後顯示已讀</label></div>
+<div class="row"><label>🖼 聊天室背景 <input type="file" accept="image/*" id="cbg"></label><button data-a="pdel">刪除此對象</button></div></div></div><div id="subB" hidden></div></section>
+
+<section id="t5"><div class="seg" style="background:none;border:0;box-shadow:none;padding:0;backdrop-filter:none"><button class="p" data-a="osub" data-i="A">🔮 告解與週報</button><button data-a="osub" data-i="B">🍎 禁果陳列室</button></div><div id="oA" style="display:contents"><div><h2>賽博告解室</h2><select id="cpn" class="w"></select><div class="row" id="ctags"></div><textarea id="ctext" rows="2" placeholder="現在卡住你的那一句糾結"></textarea><div class="row"><button class="p" data-a="ask">請求神父指引／翻開解答之書</button></div></div><div id="oracle" hidden></div><div><h2>快速紀錄</h2><select id="lp" class="w"></select>
+<p>暈船指數 <b id="sv">50</b>%</p><input type="range" class="w" id="score" min="1" max="100" value="50"><div class="row" id="tags"></div><div class="row"><button data-a="tadd">+ 新增標籤</button><button class="p" data-a="log">記下來</button></div></div>
+<div><h2>近 7 天暈船指數</h2><div id="chart"></div><p id="stats"></p><div id="logs"></div></div></div><div id="oB" hidden></div></section>
+<section id="t4"><div><h2>主題</h2><div class="row"><button data-a="theme" data-i="diary">微甜戀愛手帳</button><button data-a="theme" data-i="y2k">Y2K 龐克 Emo</button><button data-a="theme" data-i="space">深邃星雲黑洞</button></div><div class="row" id="pick"></div>
+<textarea id="tj" rows="3" placeholder="主題代碼"></textarea><div class="row"><button data-a="texp">匯出主題</button><button data-a="timp">匯入主題</button><button data-a="treset">還原顏色</button></div></div>
+<div><h2>跨裝置同步碼</h2><textarea id="sync" rows="4"></textarea><div class="row"><button data-a="exp">匯出同步碼</button><button data-a="imp">匯入同步碼</button></div><small>同步碼只是編碼、沒有加密，請當成日記保管。不含 API Key，也不含本機照片。</small></div>
+<div><h2>雲端照片（選填）</h2><input class="w" id="ik" placeholder="ImgBB API Key"><input class="w" id="cn" placeholder="Cloudinary Cloud name"><input class="w" id="cp" placeholder="Cloudinary Unsigned upload preset">
+<details><summary>❓ 如何開啟跨裝置看照片？（3 步驟教學）</summary><ol><li>註冊 imgbb.com 或 cloudinary.com 免費帳號。</li><li>ImgBB：到 api.imgbb.com 取得 API Key。Cloudinary：記下 Cloud name，並在 Settings 的 Upload 頁新增 Unsigned preset。</li><li>貼到上面欄位（擇一即可），之後傳的照片會上傳到該服務。再用同步碼搬到另一台裝置。</li></ol><small>拿到圖片網址的人都能看到照片，私密照片建議只存本機。</small></details></div></section>
+</main><div id="story"></div>
+<div id="paper" hidden><div class="row" style="justify-content:center"><u id="ndate"></u><button data-a="nclose" style="margin-left:auto" aria-label="關閉">✕</button></div><textarea id="nt" placeholder="Write something..."></textarea><div id="nimgs"></div><div class="row"><button data-a="ntime">🕒 插入當下時間</button><button data-a="nphoto">📷 插入照片</button><input type="file" accept="image/*" id="nfile" hidden><button class="p" data-a="nsave" style="margin-left:auto">✓ 完成儲存</button></div></div>
+<div id="apm" hidden></div>
+<nav id="nav"></nav>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),day=t=>new Date(t||Date.now()).toDateString();
+const BASE={theme:'diary',colors:{},holes:[],downs:[],ups:[],vault:[],anchor:{},quotes:[],people:[],tags:['#已讀不回','#深夜emo','#過度解讀'],logs:[],keys:{},books:[{id:'daily',name:'Daily lov'}],notes:{},apples:[{id:'ex1',s:0,name:'主動報備',note:'範例：對方會主動說行程，我不用猜，心裡很踏實。'},{id:'ex2',s:4,name:'忽冷忽熱',note:'範例：熱的時候很甜，冷的時候我整天在等。這是我的地雷。'}]};
+let S={...BASE};try{S={...BASE,...JSON.parse(localStorage.rc||'{}')}}catch(e){}
+const save=()=>{try{localStorage.rc=JSON.stringify(S)}catch(e){alert('儲存失敗，瀏覽器空間可能已滿')}};
+const TH={diary:['#fff8fa','#ffe4ec','#5c3a42','#ff8fab','#fb6f92','#a8485f'],y2k:['#0d0d0f','#18181c','#f5f5f8','#ff1e8e','#e2e2e8','#b8005f'],space:['#0b0a14','#ffffff','#f4f4ff','#8e8cd8','#b8b5ff','#4e4a9e']},V=['bg','card','ink','a','b','me'],VN=['背景','卡片','文字','主色','輔色','泡泡'];
+const logo=(a,i,bg)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="${a}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 4V40M36 8L54 36H36M28 14L12 36H28M8 40H56L47 51H17ZM5 58q7-6 13 0t14 0 14 0 13 0"/><text x="32" y="45" text-anchor="middle" font-size="33" font-weight="900" font-family="sans-serif" fill="${i}" stroke="${bg}" stroke-width="6" paint-order="stroke" transform="rotate(-9 32 34)">暈</text></svg>`;
+function theme(){const k=TH[S.theme]?S.theme:'space',c=S.colors[k]||TH[k];document.body.className=k;$('#logo').innerHTML=logo('var(--a)','var(--ink)','var(--bg)');$('#fav').href='data:image/svg+xml,'+encodeURIComponent(logo(c[3],c[2],c[0]));V.forEach((v,i)=>document.documentElement.style.setProperty('--'+v,c[i]));$('#pick').innerHTML=c.map((x,i)=>`<label>${VN[i]} <input type="color" data-c="${i}" value="${esc(x)}"></label>`).join('')}
+let AC;function snd(type){try{AC=AC||new AudioContext();AC.resume();const t=AC.currentTime,hit=(f,at,d,w,v=.2,end=f)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=w;o.frequency.setValueAtTime(f,t+at);o.frequency.exponentialRampToValueAtTime(end,t+at+d);g.gain.setValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.001,t+at+d);o.connect(g).connect(AC.destination);o.start(t+at);o.stop(t+at+d)};
+if(type=='hole')hit(500,0,1,'sawtooth',.08,30);else if(type=='wood')for(let i=0;i<12;i++)hit(300+Math.random()*500,i*.1,.05,'triangle');else{hit(120,0,.18,'square',.3,40);hit(1800,.02,.08,'triangle',.1)}}catch(e){}}
+
+const DB=new Promise(r=>{try{const q=indexedDB.open('rc',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(e){r()}});
+const idb=async(m,f)=>{const d=await DB;if(!d)return;return new Promise(r=>{const q=f(d.transaction('p',m).objectStore('p'));q.onsuccess=()=>r(q.result);q.onerror=()=>r()})};
+const urls={},url=async id=>{if(!urls[id]){const b=await idb('readonly',s=>s.get(id));if(b)urls[id]=URL.createObjectURL(b)}return urls[id]};
+const hydrate=el=>el.querySelectorAll('[data-img]').forEach(async i=>{const u=await url(i.dataset.img)||i.dataset.url;if(u)i.src=u;else i.alt='（照片只存在原裝置）'});
+const pic=m=>m.img?`<img data-img="${esc(m.img)}" data-url="${esc(m.url)}" alt="照片">`:'';
+async function upload(file){const k=S.keys,f=new FormData();try{if(k.ik){f.append('image',file);const j=await(await fetch('https://api.imgbb.com/1/upload?key='+encodeURIComponent(k.ik),{method:'POST',body:f})).json();return j.data.url}if(k.cn&&k.cp){f.append('file',file);f.append('upload_preset',k.cp);return(await(await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(k.cn)}/image/upload`,{method:'POST',body:f})).json()).secure_url}}catch(e){alert('雲端上傳失敗，照片仍保存在本機')}}
+
+const today=()=>$('#today').textContent=S.holes.filter(t=>day(t)==day()).length;
+function anchor(){const a=S.anchor;$('#anchor').className=a.flip?'flip':'';delete a.flip;$('#anchor').innerHTML='<h2>當前正事（一次只有一件）</h2>'+(a.done?`<p>✨ 做完了：${esc(a.text)}<br>你剛剛把注意力拿回自己手上，很厲害。</p><button data-a="anew">寫下一件</button>`:a.text?`<p style="font-size:1.4rem">${esc(a.text)}</p><button class="p" data-a="adone">完成了</button> <button data-a="anew">換一件</button>`:'<input id="at" class="w" placeholder="現在最急的一件事"><div class="row"><button class="p" data-a="aset">就做這件</button></div>')}
+const isOpen=v=>v.open||v.unlock&&Date.now()>=v.unlock;
+function lockTime(){if($('#mode').value!='time')return 0;const[h,m]=($('#when').value||'22:00').split(':'),d=new Date();d.setHours(h,m,0,0);if(d<Date.now())d.setDate(d.getDate()+1);return+d}
+function vault(){$('#vault').innerHTML=S.vault.slice().reverse().map(v=>{const o=isOpen(v),i=esc(v.id),b=(a,t)=>`<button data-a="${a}" data-i="${i}">${t}</button>`,u=v.unlock?new Date(v.unlock):0;return`<div id="v${i}" class="box"><small>${new Date(v.at).toLocaleString()} ${esc((v.tags||[]).join(' '))}</small><p>${o?'🔓 '+esc(v.text):'🔒 寄放中'+(u?`（預計 ${u.toLocaleString([],{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})} 解鎖）`:'（手動領回）')}</p><div class="row">${o?b('relock','重新上鎖寄放')+b('toss','想通了，丟進黑洞')+b('vdel','刪除'):b('open','提前領回')}</div></div>`}).join('')||'<p><small>置物櫃是空的。</small></p>'}
+const CAT=`<svg viewBox="0 0 100 100"><path fill="#17151f" stroke="#8e8cd8" stroke-width="1.5" d="M20 100V42L24 14 43 31h14L76 14l4 28v58Z"/><g fill="#ffe25c"><circle cx="37" cy="54" r="11"/><circle cx="63" cy="54" r="11"/></g><g fill="#000"><circle cx="38" cy="55" r="7"/><circle cx="62" cy="55" r="7"/></g><g fill="#fff"><circle cx="41" cy="51" r="3"/><circle cx="65" cy="51" r="3"/></g><path fill="#ff8fab" d="M46 68h8l-4 5Z"/><path stroke="#ddd" d="M30 70 8 66M30 75 10 80M70 70l22-4M70 75l20 5"/><g fill="#2b2838"><ellipse cx="31" cy="93" rx="11" ry="8"/><ellipse cx="69" cy="93" rx="11" ry="8"/></g></svg>`;
+{const im=new Image();im.alt='黑洞貓';im.onerror=()=>$('#core').innerHTML=CAT;im.src='blackhole-cat.png';$('#core').append(im)}
+function fly(text,from,done){const r=from.getBoundingClientRect(),h=$('#hole'),c=document.createElement('div');c.className='fly';c.textContent=text;Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.append(c);snd('hole');
+const go=()=>{const t=h.getBoundingClientRect(),dx=t.left+t.width/2-r.left-r.width/2,dy=t.top+t.height/2-r.top-r.height/2;c.animate([{transform:'none'},{transform:`translate(${dx*.5}px,${dy*.6}px) rotate(360deg) scale(.55) skew(20deg)`,offset:.55},{transform:`translate(${dx}px,${dy}px) rotate(720deg) scale(0) skew(40deg)`,opacity:.2}],{duration:1200,easing:'ease-in',fill:'forwards'}).onfinish=()=>{c.remove();h.classList.remove('gulp');void h.offsetWidth;h.classList.add('gulp');done()}};go()}
+
+const Q={boat:['你喜歡的不是他，是你腦補出來的完美人設。','他不是忙，他只是忙著不回你。','忽冷忽熱不是神秘，是你在玩吃角子老虎。','需要解碼的喜歡，通常訊號本來就很弱。','你把禮貌讀成曖昧，閱讀理解滿分，方向錯了。','看他限動十次，不會增加他想你的次數。','想知道他怎麼想？你已經看到他怎麼做了。','偶爾的甜不是愛，是讓你續訂的試用版。','你的焦慮不是深情的證明。','他沒給承諾，你倒先交了忠誠。','深夜的結論，建議白天複審。','「他只是不擅表達」這句，是你幫他表達的。','你想贏回的，可能只是被選擇的感覺。','別用他的回覆速度幫自己打分數。','船票是你自己續的，下船也可以是。'],up:['把猜他心意的腦容量拿去讀書或工作，你早就成功了。','情緒穩定且專注目標的人，自帶光芒。','先做 25 分鐘，心情可以晚點到。','存款增加的聲音，比訊息提示音好聽。','手機放遠一點，人生靠近一點。','今天完成一件難的事，勝過分析十張截圖。','睡覺是最便宜的情緒修復。','你的行事曆，應該寫滿自己的名字。','學一個能收費的技能。','動起來，焦慮追不上流汗的人。','記帳一次，清醒一次。','目標寫小一點，今天就能開始。','別等被肯定才行動，行動會給你底氣。','整理桌面，是拿回主控權的第一步。','投資自己，至少不會已讀不回。']},LB={boat:['下下船','速速靠岸','腦補警報'],up:['上上進','宜行動','財氣上升']};
+let qm='boat';const pool=()=>Q[qm].concat(S.quotes.filter(q=>q.mode==qm).map(q=>q.text));
+function fortune(){$('#tube').innerHTML=[-35,0,20,45,65,85,110,130].map((x,i)=>`<i style="left:${x<0?20:x}px;transform:rotate(${(i-4)*3}deg)"></i>`).join('')+`<b>${qm=='boat'?'下船':'上進'}</b>`;document.querySelectorAll('[data-a=qm]').forEach(b=>b.className=b.dataset.i==qm?'p':'');$('#qlist').innerHTML=S.quotes.map(q=>`<div class="row"><span style="flex:1">［${q.mode=='boat'?'下船':'上進'}］${esc(q.text)}</span><button data-a="qedit" data-i="${esc(q.id)}">編輯</button><button data-a="qdel" data-i="${esc(q.id)}">刪除</button></div>`).join('')}
+
+const avatar=p=>`<span class="avw"><button class="av ${p.msgs.length?'ring':''}" data-a="story" data-i="${esc(p.id)}" aria-label="看限動"><span>${esc(p.av)}</span></button>${p.stamped?'<span class="seal">已下船</span>':''}</span>`;
+let cur,sl=[],si=0,st;const P=()=>S.people.find(p=>p.id==cur);
+let flt='all';
+function people(){$('#filters').innerHTML=[['all','全部'],['on','暈船中'],['off','已下船']].map(([k,n])=>`<button class="${flt==k?'p':''}" data-a="filter" data-i="${k}">${n}</button>`).join('')+'<button data-a="addf" style="margin-left:auto">＋ 新增對象</button>';
+$('#people').innerHTML=S.people.filter(p=>flt=='all'||(flt=='off')==!!p.stamped).map(p=>{const m=p.msgs[p.msgs.length-1],i=esc(p.id);return`<div class="dm">${avatar(p)}<button class="go" data-a="pick" data-i="${i}"><b>${esc(p.name)}</b> <small>${esc(p.tag)}<br>${m?esc(m.t||'📷 照片'):'還沒有報備'}</small></button><button data-a="cam" data-i="${i}" aria-label="發限動">📷</button></div>`}).join('')||'<p><small>這裡還沒有人。</small></p>';
+$('#lp').innerHTML='<option value="">不指定對象</option>'+S.people.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');$('#cpn').innerHTML=$('#lp').innerHTML;chat()}
+async function chat(){const p=P();$('#room').hidden=!p;$('#list').hidden=!!p;if(!p)return;$('#rhead').innerHTML=avatar(p)+`<h2 style="flex:1;margin:0">${esc(p.name)}</h2><button class="p" data-a="${p.stamped?'unboard':'board'}">${p.stamped?'不小心又上船了（撕除印章）':'🚢 宣布下船（蓋章）'}</button>`;['msg','photo','seen'].forEach(x=>$('#'+x).disabled=!!p.stamped);$('[data-a=send]').disabled=!!p.stamped;$('#msg').placeholder=p.stamped?'已下船，輸入框上鎖':'說給樹洞聽（不會送給對方）';$('#pnote').textContent=(p.note?'事後吐槽：'+p.note+'　':'')+(p.relapse?'復發 '+(+p.relapse)+' 次':'');const c=$('#chat');c.innerHTML=p.msgs.map(m=>`<div class="m">${pic(m)}${esc(m.t)}</div><div class="rd" id="r${esc(m.id)}">${m.read?'已讀':''}</div>`).join('');hydrate(c);c.scrollTop=c.scrollHeight;const u=await url('bg_'+p.id);if(p.id==cur)c.style.backgroundImage=u?`url(${u})`:''}
+function post(extra){const p=P();if(!p||p.stamped)return;const m={id:uid(),t:'',at:Date.now(),...extra};p.msgs.push(m);save();people();if($('#seen').checked)setTimeout(()=>{m.read=true;save();const e=$('#r'+m.id);if(e)e.textContent='已讀'},3000)}
+function story(){clearTimeout(st);const s=$('#story'),m=sl[si];if(!m){s.className='';return}s.className='on';s.innerHTML=`<div id="bars">${sl.map((_,i)=>`<i class="${i<si?'d':i==si?'c':''}"></i>`).join('')}</div><div style="text-align:center">${pic(m)}<p>${esc(m.t)}</p><small>${new Date(m.at).toLocaleString()}</small></div><button style="position:absolute;bottom:30px" data-a="close">關閉</button>`;hydrate(s);st=setTimeout(()=>{si++;story()},4000)}
+$('#story').onclick=e=>{if(e.target.dataset.a)return;si=Math.max(0,si+(e.clientX<innerWidth/2?-1:1));story()};
+
+const SLOGAN=['還不是寶貝，但什麼都想報備？','到底是先有寶貝才報備，還是先報備才有寶貝？'];
+const key=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+let book='daily',sel=key(new Date()),mo=new Date(new Date().setDate(1)),bopen=false,draft,added=[],gone=[];
+const notes=()=>S.notes[book]||(S.notes[book]={}),thumbs=(l,del)=>l.map((m,n)=>`<img class="th" data-img="${esc(m.img)}" data-url="${esc(m.url)}" alt="照片" ${del?`data-a="nrm" data-i="${n}"`:''}>`).join('');
+function diary(){if(!S.books.some(b=>b.id==book))book=S.books[0].id;const N=notes(),y=mo.getFullYear(),m=mo.getMonth(),n=N[sel];
+$('#subB').innerHTML=`<div><div class="row" style="margin:0"><h2 style="flex:1;margin:0">${esc(S.books.find(b=>b.id==book).name)} <small>(${Object.keys(N).length})</small></h2><button data-a="books" aria-label="筆記本">📔</button></div>${bopen?S.books.map(b=>`<div class="row"><button class="${b.id==book?'p':''}" style="flex:1" data-a="book" data-i="${esc(b.id)}">${esc(b.name)} (${Object.keys(S.notes[b.id]||{}).length})</button><button data-a="bren" data-i="${esc(b.id)}">改名</button><button data-a="bdel" data-i="${esc(b.id)}">刪除</button></div>`).join('')+'<div class="row"><button data-a="badd">＋ 新增筆記本</button></div>':''}
+<div class="row" style="justify-content:space-between"><button data-a="month" data-i="-1">‹</button><b>${y} 年 ${m+1} 月</b><button data-a="month" data-i="1">›</button></div><div class="cal">${[...'日一二三四五六'].map(d=>`<small>${d}</small>`).join('')}${'<span></span>'.repeat(new Date(y,m,1).getDay())}${[...Array(new Date(y,m+1,0).getDate())].map((_,d)=>{const k=key(new Date(y,m,d+1));return`<button class="${k==sel?'sel':''} ${N[k]?'has':''}" data-a="day" data-i="${k}"><i>${d+1}</i><b></b></button>`}).join('')}</div></div>
+<div data-a="write" style="cursor:pointer;min-height:180px"><small>${sel}</small><p style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:8em;overflow:hidden">${n?esc(n.text):'No notes'}</p>${n?thumbs(n.imgs):''}</div>`;hydrate($('#subB'))}
+const drawImgs=()=>{$('#nimgs').innerHTML=thumbs(draft.imgs,true);hydrate($('#nimgs'))};
+const drop=l=>l.forEach(m=>idb('readwrite',s=>s.delete(m.img)));
+const shut=()=>{$('#paper').hidden=true;draft=null};
+$('#nfile').onchange=async e=>{const f=e.target.files[0],d=draft;e.target.value='';if(!f||!d)return;const img=uid();await idb('readwrite',s=>s.put(f,img));urls[img]=URL.createObjectURL(f);const m={img,url:await upload(f)};if(d!=draft)return drop([m]);d.imgs.push(m);added.push(m);drawImgs()};
+const BODY='M50 28C40 18 14 20 12 48C10 74 30 94 42 92Q50 88 58 92C70 94 90 74 88 48C86 20 60 18 50 28Z';
+const grad=(id,a,b)=>`<radialGradient id="${id}" cx=".32" cy=".3" r=".8"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+const star=(x,y,r)=>`<path d="M${x} ${y-r}q${r*.2} ${r*.8} ${r} ${r}q-${r*.8} ${r*.2}-${r} ${r}q-${r*.2}-${r*.8}-${r}-${r}q${r*.8}-${r*.2} ${r}-${r}Z" fill="#ffe27a" stroke="#c99a1c" stroke-width=".8"/>`;
+const chain=d=>`<path d="${d}" fill="none" stroke="#8a6414" stroke-width="7" stroke-linecap="round" stroke-dasharray="6 7"/><path d="${d}" fill="none" stroke="#ffd966" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 7"/>`;
+const APPLES=[['愛心果肉','#ff8a80','#b80f23',`<path d="M50 80C10 54 30 34 50 50C70 34 90 54 50 80Z" fill="#fff1cf" stroke="#ffc4a8" stroke-width="3"/><path d="M45 56l3 7M55 56l-3 7" stroke="#6b3a12" stroke-width="3" stroke-linecap="round"/>`],
+['星星咬痕','#ff9d8a','#c91f37',star(32,46,9)+star(55,66,7)+star(42,78,4)+star(62,40,5)],
+['白蕾絲','#ff9fb0','#b3173f',`<g fill="none" stroke="#fff" stroke-width="1.4"><path d="M10 58q8 12 16 0t16 0 16 0 16 0 16 0M10 54H90"/>${[...Array(12)].map((_,i)=>`<circle cx="${20+i%4*20}" cy="${40+(i/4|0)*22+(i%2)*4}" r="5"/><circle cx="${20+i%4*20}" cy="${40+(i/4|0)*22+(i%2)*4}" r="1.5"/>`).join('')}</g>`],
+['銀籠枷鎖','#ff7b72','#9d0b1c',`<g fill="none" stroke="#dfe3ee" stroke-width="2.5"><path d="M50 22V96M50 22C20 35 20 80 50 96M50 22C80 35 80 80 50 96M50 22C0 30 0 82 50 96M50 22C100 30 100 82 50 96M12 46Q50 60 88 46M14 70Q50 86 86 70"/></g><rect x="43" y="62" width="14" height="12" rx="2" fill="#c4c9d6" stroke="#666"/><path d="M46 62v-4a4 4 0 018 0v4" fill="none" stroke="#c4c9d6" stroke-width="2.5"/>`],
+['骷髏劇毒','#6b3b78','#100716',`<path d="M10 20H90V42q-6 2-7 12t-7 2-8-10-8 12-8 4-6-14-9 4-8 16-8-8-11-12Z" fill="#cfd3df" stroke="#888"/><path d="M36 68a14 13 0 1128 0q0 7-6 9v7H42v-7q-6-2-6-9Z" fill="#e8eaf2"/><g fill="#1b0b22"><circle cx="44" cy="68" r="4"/><circle cx="56" cy="68" r="4"/><path d="M50 73l-3 5h6ZM46 80h2v5h-2ZM52 80h2v5h-2Z"/></g>`],
+['金鎖流蘇','#c4293f','#4a0410',chain('M10 40Q50 66 90 40')+chain('M12 72Q50 48 88 72')+chain('M50 24Q34 60 50 94')+`<circle cx="50" cy="57" r="7" fill="#ffd966" stroke="#8a6414" stroke-width="2"/><path d="M50 64l-9 22M50 64l-3 24M50 64l3 24M50 64l9 22" stroke="#e7b83f" stroke-width="2"/>`]];
+let apc=0;function apple(n){const[name,a,b,deco]=APPLES[n]||APPLES[0],u='ap'+(++apc);return`<svg viewBox="0 0 100 100" role="img" aria-label="${name}"><defs>${grad(u,a,b)}<clipPath id="${u}c"><path d="${BODY}"/></clipPath><mask id="${u}m"><rect width="100" height="100" fill="#fff"/>${n==1?'<circle cx="91" cy="44" r="9"/><circle cx="90" cy="57" r="8"/>':''}</mask></defs><g mask="url(#${u}m)"><path d="${BODY}" fill="url(#${u})"/><g clip-path="url(#${u}c)">${deco}</g></g>${n==1?'<path d="M87 36q-9 3-5 11q-6 8 4 17" fill="none" stroke="#fff1cf" stroke-width="3"/>':''}<path d="M50 29Q48 15 56 7" fill="none" stroke="#6b4423" stroke-width="4" stroke-linecap="round"/><path d="M52 17Q64 3 77 11Q66 25 52 17Z" fill="${n>2?'#3f5f45':'#63b54f'}"/><ellipse cx="28" cy="42" rx="5" ry="11" transform="rotate(30 28 42)" fill="#fff" opacity=".55"/></svg>`}
+function shelf(){$('#oB').innerHTML=`<div class="shelves box">${[['✨ 甜蘋果區（心動與 Love Language）',0],['☠️ 毒蘋果區（過去情傷與絕對地雷）',1]].map(([t,k])=>{const l=S.apples.filter(x=>(x.s>2)==k);let h=`<span class="tagp">${t}</span>`;for(let i=0;i<Math.max(l.length,1);i+=3)h+=`<div class="plank">${l.slice(i,i+3).map(x=>`<button class="ap" data-a="apv" data-i="${esc(x.id)}">${apple(x.s)}<span>${esc(x.name)}</span></button>`).join('')}</div>`;return h}).join('')}<button class="p w" data-a="apnew">＋ 擺上一顆蘋果</button></div>`}
+let af;const modal=h=>{$('#apm').hidden=!h;$('#apm').innerHTML=h?`<div>${h}</div>`:''};
+function form(){const k=af.s>2?3:0;modal(`<div class="row"><button class="${k?'':'p'}" data-a="apk" data-i="0">✨ 甜蘋果</button><button class="${k?'p':''}" data-a="apk" data-i="3">☠️ 毒蘋果</button></div><div class="pk">${[k,k+1,k+2].map(n=>`<button class="ap ${n==af.s?'sel':''}" data-a="aps" data-i="${n}">${apple(n)}<small>${APPLES[n][0]}</small></button>`).join('')}</div><input id="an" class="w" maxlength="12" placeholder="簡短名稱（例：主動報備）" value="${esc(af.name)}"><textarea id="ad" rows="5" placeholder="為什麼這對我是好／壞的？過去發生過什麼？">${esc(af.note)}</textarea><div class="row"><button class="p" data-a="apsave">擺上層架</button><button data-a="apx">取消</button></div>`)}
+const keep=()=>{af.name=$('#an').value;af.note=$('#ad').value};
+function week(){$('#ctags').innerHTML=S.tags.map(t=>`<label><input type="checkbox" value="${esc(t)}">${esc(t)}</label>`).join('');$('#tags').innerHTML=S.tags.map(t=>`<label><input type="checkbox" value="${esc(t)}">${esc(t)}</label>`).join('');report()}
+function report(){const ds=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const l=S.logs.filter(x=>day(x.t)==d.toDateString());return{d:d.getMonth()+1+'/'+d.getDate(),v:l.length?Math.round(l.reduce((a,x)=>a+x.score,0)/l.length):null}});const pts=ds.map((x,i)=>[25+i*45,110-(x.v||0),x]).filter(p=>p[2].v!=null);
+$('#chart').innerHTML=`<svg viewBox="0 0 320 140" fill="var(--ink)" font-size="10"><path d="M20 110H305M20 10H305" stroke="var(--ink)" opacity=".2"/><polyline fill="none" stroke="var(--a)" stroke-width="3" points="${pts.map(p=>p[0]+','+p[1])}"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--b)"/><text x="${p[0]-6}" y="${p[1]-7}">${+p[2].v}</text>`).join('')}${ds.map((x,i)=>`<text x="${15+i*45}" y="130">${x.d}</text>`).join('')}</svg>`;
+const n=a=>a.filter(t=>t>Date.now()-7*864e5).length;$('#stats').textContent=`近 7 天：黑洞銷毀 ${n(S.holes)} 次｜成功下船 ${n(S.downs)} 次｜又上船 ${n(S.ups)} 次（累計復發 ${S.ups.length}）`;
+$('#logs').innerHTML=S.logs.slice(-10).reverse().map(l=>`<p><small>${new Date(l.t).toLocaleString()}</small> ${esc(S.people.find(p=>p.id==l.pid)?.name)} ${+l.score}% ${esc(l.tags.join(' '))}</p>`).join('')}
+
+const BOOK=['先喝水，十分鐘後再決定要不要傳。','如果是好友遇到這件事，你會跟她說什麼？','你現在知道的是事實，還是推測？','把手機放到另一個房間 20 分鐘。','你希望被怎樣對待？目前有嗎？','今晚不下結論，明天再看一次。','寫下一件與他無關、你期待的事。','你想要答案，還是想要安慰？'];
+const records=()=>S.logs.concat(S.vault.filter(v=>v.pid!=null),S.past||[]);
+function ask(){const pid=$('#cpn').value,tags=[...document.querySelectorAll('#ctags :checked')].map(c=>c.value),text=$('#ctext').value.trim();if(!text||!tags.length)return alert('選一個焦慮標籤，再寫一句糾結。');
+const all=records(),hit=all.filter(r=>(pid&&r.pid==pid)||(r.tags||[]).some(t=>tags.includes(t))),y=hit.filter(r=>r.stamped).length,h=new Date().getHours(),late=t=>{const x=new Date(t).getHours();return x>=23||x<4},name=S.people.find(p=>p.id==pid)?.name,who=(name?name+'／':'')+tags.join(' ');
+const q=[hit.length?`歷史顯示你過去曾因「${esc(who)}」內耗過 <b>${hit.length}</b> 次，其中 <b>${y}</b> 次你事後蓋了「已下船」。<br><b>你覺得這一次真的會不一樣嗎？還是大腦又在重播同一部劇本？</b>`:`這是「${esc(who)}」第一次留下紀錄。<b>這次你親眼看到的事實是哪些？哪些是你補的劇情？</b>`];
+if(late(Date.now())){const most=all.length&&all.filter(r=>late(r.t||r.at)).length>all.length/2;q.push(`現在是深夜時段${most?'，紀錄顯示你多數的內耗都發生在睡前':''}。<b>如果現在是精神飽滿的下午兩點，你還會這麼焦慮嗎？還是你其實只是累了？</b>`)}
+const z=S.holes.filter(t=>t>Date.now()-7*864e5).length,an=S.anchor;
+q.push(an.text&&!an.done?`你這週已丟了 ${z} 次情緒進黑洞。<b>你現在真的沒有其他事需要擔心了嗎？待辦清單上還有「${esc(an.text)}」等著你，沒做完的話，他會幫你承擔後果嗎？</b>`:`你為他花了這麼多腦容量，但<b>你的「正事清單」現在卻是空白的。是不是因為暫時不想面對該做的事，才把注意力逃到他身上？現在先寫下一件今天最該完成的小事，好嗎？</b><br><button class="p" data-a="goanchor">去寫正事</button>`);
+S.vault.push({id:uid(),text,at:Date.now(),unlock:0,open:true,pid,tags});$('#ctext').value='';
+const o=$('#oracle');o.hidden=false;o.className='';void o.offsetWidth;o.className='glow';o.innerHTML=q.map(x=>`<p>${x}</p>`).join('')+`<hr><h2>解答之書</h2><p style="font-size:1.25rem">${BOOK[Math.random()*BOOK.length|0]}</p><small>這句糾結已收進情緒保險箱，清醒後可以回去處理；真的想通了，就到報備室宣布下船。</small>`;o.scrollIntoView({behavior:'smooth'})}
+$('#stars').innerHTML=[...Array(22)].map((_,i)=>`<i style="left:${Math.random()*96}%;top:${Math.random()*96}%;animation-delay:${i%7*.6}s">✦</i>`).join('');
+const all=()=>{theme();today();anchor();vault();fortune();people();A.sub('A');shelf();week();['ik','cn','cp'].forEach(k=>$('#'+k).value=S.keys[k]||'')};
+const A={
+osub:i=>{$('#oA').style.display=i=='A'?'contents':'none';$('#oB').hidden=i!='B';document.querySelectorAll('[data-a=osub]').forEach(b=>b.className=b.dataset.i==i?'p':'');if(i=='B')shelf()},
+apnew:()=>{af={s:0,name:'',note:''};form()},apk:i=>{keep();af.s=+i;form()},aps:i=>{keep();af.s=+i;form()},apx:()=>modal(''),
+apsave:()=>{keep();if(!af.name.trim())return alert('幫這顆蘋果取個名字吧。');if(af.id)Object.assign(S.apples.find(x=>x.id==af.id),af);else S.apples.push({...af,id:uid()});save();modal('');shelf()},
+apv:i=>{const x=S.apples.find(x=>x.id==i),el=$(`.plank [data-i="${i}"]`);el?.classList.add('jig');setTimeout(()=>{el?.classList.remove('jig');modal(`<div class="ap" style="text-align:center">${apple(x.s)}<h2>${x.s>2?'☠️':'✨'} ${esc(x.name)}</h2></div><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.note)||'還沒寫下原因。'}</p><div class="row"><button class="p" data-a="apedit" data-i="${esc(i)}">編輯</button><button data-a="apdel" data-i="${esc(i)}">刪除</button><button data-a="apx">關閉</button></div>`)},450)},
+apedit:i=>{af={...S.apples.find(x=>x.id==i)};form()},apdel:i=>{if(!confirm('從層架上拿掉這顆蘋果？'))return;S.apples=S.apples.filter(x=>x.id!=i);save();modal('');shelf()},
+sub:i=>{$('#subA').hidden=i!='A';$('#subB').hidden=i!='B';document.querySelectorAll('[data-a=sub]').forEach(b=>b.className=b.dataset.i==i?'p':'');if(i=='A'){cur=null;$('#slogan').textContent=SLOGAN[Math.random()*2|0];people()}else diary()},
+back:()=>{cur=null;people()},filter:i=>{flt=i;people()},addf:()=>{$('#addf').hidden=!$('#addf').hidden},
+cam:i=>{cur=i;chat();if(P().stamped)alert('已下船，先不發了。要解鎖請撕除印章。');else $('#photo').click()},
+books:()=>{bopen=!bopen;diary()},book:i=>{book=i;bopen=false;diary()},
+badd:()=>{const n=prompt('新筆記本名稱')?.trim();if(!n)return;book=uid();S.books.push({id:book,name:n});diary()},
+bren:i=>{const b=S.books.find(b=>b.id==i),n=prompt('新名稱',b.name)?.trim();if(n)b.name=n;diary()},
+bdel:i=>{if(S.books.length<2)return alert('至少要保留一本。');if(!confirm('刪除整本日記？'))return;Object.values(S.notes[i]||{}).forEach(n=>drop(n.imgs));delete S.notes[i];S.books=S.books.filter(b=>b.id!=i);diary()},
+month:i=>{mo.setMonth(mo.getMonth()+ +i);diary()},day:i=>{sel=i;diary()},
+write:()=>{const n=notes()[sel];draft={text:n?.text||'',imgs:[...n?.imgs||[]]};added=[];gone=[];$('#ndate').textContent=sel.replace(/-/g,' / ');$('#nt').value=draft.text;drawImgs();$('#paper').hidden=false},
+ntime:()=>{const t=$('#nt');t.setRangeText(new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' ',t.selectionStart,t.selectionEnd,'end');t.focus()},
+nphoto:()=>$('#nfile').click(),
+nrm:i=>{if(confirm('移除這張照片？')){gone.push(...draft.imgs.splice(i,1));drawImgs()}},
+nclose:()=>{const changed=$('#nt').value!=draft.text||added.length||gone.length;if(changed&&!confirm('還沒儲存，要放棄這次修改嗎？'))return;drop(added);shut()},
+nsave:()=>{const text=$('#nt').value,N=notes();if(text.trim()||draft.imgs.length)N[sel]={text,imgs:draft.imgs};else delete N[sel];drop(gone);save();shut();diary()},
+ask,goanchor:()=>{A.tab(0);if(S.anchor.done){S.anchor={};anchor()}$('#anchor').scrollIntoView();$('#at')?.focus()},
+
+tab:i=>{document.querySelectorAll('section').forEach((s,n)=>s.className=n==i?'on':'');document.querySelectorAll('nav button').forEach((b,n)=>b.className=n==i?'on':'');if(i==2)A.sub($('#subB').hidden?'A':'B');if(i==0){vault();today()}if(i==3)report()},
+burn:()=>{const w=$('#worry'),t=w.value.trim();if(!t)return;w.value='';fly(t,w,()=>{S.holes.push(Date.now());save();today()})},
+park:()=>{const text=$('#worry').value.trim();if(!text)return;S.vault.push({id:uid(),text,at:Date.now(),unlock:lockTime()});$('#worry').value='';vault()},
+open:i=>{S.vault.find(v=>v.id==i).open=true;vault()},
+relock:i=>{const v=S.vault.find(v=>v.id==i);v.open=false;v.unlock=lockTime();vault()},
+toss:i=>{const v=S.vault.find(v=>v.id==i),el=$('#v'+i);if(!v||el.style.visibility)return;$('#hole').scrollIntoView({block:'center'});el.style.visibility='hidden';fly(v.text,el,()=>{if(v.pid!=null)(S.past=S.past||[]).push({t:v.at,pid:v.pid,tags:v.tags,stamped:v.stamped});S.vault=S.vault.filter(x=>x!=v);S.holes.push(Date.now());save();vault();today()})},
+vdel:i=>{if(confirm('刪除這則？'))S.vault=S.vault.filter(v=>v.id!=i);vault()},
+board:()=>{const p=P();if(!p||p.stamped)return;p.stamped=true;records().forEach(r=>{if(r.pid==p.id)r.stamped=true});S.downs.push(Date.now());save();snd('stamp');people();const r=$('#room');r.classList.remove('shake');void r.offsetWidth;r.classList.add('shake');setTimeout(()=>{const n=prompt('蓋章完成！想留一句事後吐槽嗎？（可略過）');if(n){p.note=n;save();chat()}},600)},
+unboard:()=>{const p=P();if(!p?.stamped)return;document.querySelectorAll('#rhead .seal').forEach(e=>e.classList.add('peel'));setTimeout(()=>{if(!p.stamped)return;p.stamped=false;p.relapse=(p.relapse||0)+1;S.ups.push(Date.now());save();people();alert('沒關係，會想念很正常。你有發現自己又上船，就已經比上次清醒了。')},700)},
+aset:()=>{const t=$('#at').value.trim();if(t)S.anchor={text:t};anchor()},adone:()=>{S.anchor.done=true;S.anchor.flip=true;anchor()},anew:()=>{S.anchor={flip:true};anchor()},
+qm:i=>{qm=i;$('#slip').innerHTML='';fortune()},
+draw:()=>{const t=$('#tube');if(t.className)return;t.className='go';$('#slip').innerHTML='';snd('wood');const m=qm;setTimeout(()=>{t.className='';if(m!=qm)return;const p=pool(),n=Math.random()*p.length|0;$('#slip').innerHTML=`<div class="flip" style="border:2px solid var(--a);border-radius:12px;padding:16px;margin-top:14px"><small>第 ${n+1} 籤｜${LB[qm][Math.random()*3|0]}</small><p style="font-size:1.25rem">${esc(p[n])}</p></div>`},1300)},
+qadd:()=>{const text=$('#qt').value.trim();if(!text)return;S.quotes.push({id:uid(),mode:$('#qm').value,text});$('#qt').value='';fortune()},
+qedit:i=>{const q=S.quotes.find(q=>q.id==i),t=prompt('編輯金句',q.text);if(t?.trim())q.text=t.trim();fortune()},qdel:i=>{S.quotes=S.quotes.filter(q=>q.id!=i);fortune()},
+padd:()=>{const name=$('#pn').value.trim();if(!name)return;cur=uid();S.people.push({id:cur,name,tag:$('#pt').value,av:$('#pa').value||'🙂',msgs:[]});$('#pn').value=$('#pa').value='';people()},
+pick:i=>{cur=i;chat()},pdel:async()=>{if(!confirm('刪除此對象與聊天紀錄？'))return;for(const k of P().msgs.map(m=>m.img).concat('bg_'+cur))if(k)await idb('readwrite',s=>s.delete(k));S.people=S.people.filter(p=>p.id!=cur);cur=null;save();people()},
+send:()=>{const t=$('#msg').value.trim();if(t&&P()){$('#msg').value='';post({t})}},
+story:i=>{cur=i;chat();sl=P().msgs;si=0;story()},close:()=>{sl=[];story()},
+tadd:()=>{let t=prompt('新標籤名稱')?.trim();if(!t)return;t='#'+t.replace(/^#/,'');if(!S.tags.includes(t))S.tags.push(t);week()},
+log:()=>{S.logs.push({t:Date.now(),pid:$('#lp').value,score:+$('#score').value,tags:[...document.querySelectorAll('#tags :checked')].map(c=>c.value)});week()},
+theme:i=>{S.theme=i;theme()},treset:()=>{delete S.colors[S.theme];theme()},
+texp:()=>{$('#tj').value=JSON.stringify({theme:S.theme,colors:S.colors[S.theme]||TH[S.theme]});$('#tj').select();navigator.clipboard?.writeText($('#tj').value)},
+timp:()=>{try{const j=JSON.parse($('#tj').value);if(!TH[j.theme]||j.colors.length!=6||!j.colors.every(c=>/^#[0-9a-f]{6}$/i.test(c)))throw 0;S.theme=j.theme;S.colors[j.theme]=j.colors;theme()}catch(e){alert('主題代碼格式不正確')}},
+exp:()=>{const b=new TextEncoder().encode(JSON.stringify({...S,keys:{}}));$('#sync').value=btoa(Array.from(b,c=>String.fromCharCode(c)).join(''));$('#sync').select();navigator.clipboard?.writeText($('#sync').value)},
+imp:()=>{try{const j=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob($('#sync').value.trim()),c=>c.charCodeAt(0))));if(!Array.isArray(j.vault)||!Array.isArray(j.people)||![...j.vault,...j.people].every(x=>/^\w+$/.test(x.id))||j.apples&&!j.apples.every(x=>/^\w+$/.test(x.id)&&[0,1,2,3,4,5].includes(x.s))||j.books&&!(j.books.length&&j.books.every(x=>/^\w+$/.test(x.id))))throw 0;if(!confirm('會覆蓋這台裝置目前的紀錄，確定嗎？'))return;S={...BASE,...j,keys:S.keys};save();all();alert('匯入完成')}catch(e){alert('同步碼不完整或格式錯誤')}}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;A[b.dataset.a](b.dataset.i);if(!['story','close','imp','peel','burn','tab'].includes(b.dataset.a))save()});
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='score')$('#sv').textContent=t.value;if(['ik','cn','cp'].includes(t.id)){S.keys[t.id]=t.value.trim();save()}if(t.dataset.c){const c=S.colors[S.theme]||[...TH[S.theme]];c[t.dataset.c]=t.value;S.colors[S.theme]=c;document.documentElement.style.setProperty('--'+V[t.dataset.c],t.value);save()}});
+$('#photo').onchange=async e=>{const f=e.target.files[0],p=cur;if(!f||!p)return;const img=uid();await idb('readwrite',s=>s.put(f,img));urls[img]=URL.createObjectURL(f);const link=await upload(f);if(p==cur)post({img,url:link});e.target.value=''};
+$('#cbg').onchange=async e=>{const f=e.target.files[0];if(!f)return;await idb('readwrite',s=>s.put(f,'bg_'+cur));delete urls['bg_'+cur];chat()};
+$('#msg').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing)A.send()};
+$('#nav').innerHTML=[['clear','清空','🐈‍⬛'],['fortune','靈籤筒','😺'],['chat','報備室','😽'],['oracle','告解與占卜','🔮'],['settings','設定','😼']].map(([f,n,e],i)=>`<button data-a="tab" data-i="${i}" class="${i?'':'on'}"><span class="ic"><i>${e}</i><img src="nav-${f}.png" alt="" hidden onload="this.hidden=false;this.previousSibling.remove()" onerror="this.remove()"></span>${n}</button>`).join('');
+setInterval(vault,30000);all();
+</script></body></html>
