@@ -159,7 +159,7 @@ function post(extra){const p=P();if(!p||p.stamped)return;const m={id:uid(),t:'',
 function story(){clearTimeout(st);const s=$('#story'),m=sl[si];if(!m){s.className='';return}s.className='on';s.innerHTML=`<div id="bars">${sl.map((_,i)=>`<i class="${i<si?'d':i==si?'c':''}"></i>`).join('')}</div><div style="text-align:center">${pic(m)}<p>${esc(m.t)}</p><small>${new Date(m.at).toLocaleString()}</small></div><button style="position:absolute;bottom:30px" data-a="close">關閉</button>`;hydrate(s);st=setTimeout(()=>{si++;story()},4000)}
 $('#story').onclick=e=>{if(e.target.dataset.a)return;si=Math.max(0,si+(e.clientX<innerWidth/2?-1:1));story()};
 
-const SLOGAN=['還不是寶貝，但什麼都想報備？','到底是先有寶貝才報備，還是先報備才有寶貝？'];
+const SLOGAN=['還不是寶貝，但什麼都想報備？','先有寶貝才報備，還是先報備才有寶貝？'];
 const key=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
 let book='daily',sel=key(new Date()),mo=new Date(new Date().setDate(1)),bopen=false,draft,added=[],gone=[];
 const notes=()=>S.notes[book]||(S.notes[book]={}),thumbs=(l,del)=>l.map((m,n)=>`<img class="th" data-img="${esc(m.img)}" data-url="${esc(m.url)}" alt="照片" ${del?`data-a="nrm" data-i="${n}"`:''}>`).join('');
