@@ -91,8 +91,20 @@ header h1{margin:0;font-size:1.05rem;white-space:nowrap;overflow:hidden;gap:8px}
 .pill{display:flex;align-items:center;gap:2px;margin:8px 10px;padding:4px;border:1px solid var(--line);border-radius:30px;background:var(--bg)}.pill svg{width:25px;height:25px;display:block}
 .pill #msg{flex:1;min-width:0;border:0;padding:6px 8px;background:transparent;font-size:16px}
 #room .cam{width:40px;height:40px;flex:none;border:0;border-radius:50%;padding:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--b));color:var(--on)}
-#room .ib{border:0;background:transparent;color:var(--ink);padding:6px;flex:none}#room .send{color:var(--a);font-weight:800;display:none;white-space:nowrap}.pill.typing .send{display:block}.pill.typing .idle{display:none}
+#room .ib{border:0;background:transparent;color:var(--ink);padding:6px;flex:none}#room .send{color:var(--a);font-weight:800;display:none;white-space:nowrap}#room .pill.typing .send{display:block}.pill.typing .idle{display:none}
 #menu{position:absolute;right:max(10px,calc((100% - 720px)/2));bottom:calc(66px + env(safe-area-inset-bottom));display:grid;gap:4px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 8px 24px #0006;z-index:2}#menu>*{text-align:left;padding:8px 12px}
+#story,#story.on{z-index:9999;padding:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transform-origin:center}#story.on{display:block}
+#story.back{transition:transform .22s,opacity .22s,border-radius .22s}
+#story img.full{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;pointer-events:none}
+#story .shade{position:absolute;inset:0 0 auto;height:calc(120px + env(safe-area-inset-top));background:linear-gradient(#0009,transparent);pointer-events:none}
+#story #bars{top:calc(8px + env(safe-area-inset-top));left:8px;right:8px}#bars i{height:2px;border-radius:2px;background:#fff6}#story #bars i.c{animation-duration:5s!important}#story.hold #bars i.c{animation-play-state:paused}
+.hd{position:absolute;top:calc(18px + env(safe-area-inset-top));left:12px;right:6px;display:flex;align-items:center;gap:10px;font-size:.9rem;text-shadow:0 1px 3px #000a}
+.hd .face{width:34px;height:34px;flex:none;border-radius:50%;overflow:hidden;background:#333;display:grid;place-items:center}#story .hd .face img{width:100%;height:100%;object-fit:cover}.hd small{opacity:.85}
+#story .hd button{margin-left:auto;border:0;background:transparent;color:#fff;font-size:1.7rem;font-weight:200;width:44px;height:44px;padding:0;flex:none}
+.cap{position:absolute;left:50%;bottom:calc(20% + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:86%;max-height:30%;overflow:hidden;background:#000a;border-radius:22px;padding:8px 16px;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere}
+#room{bottom:auto;height:100vh;height:100dvh;overflow:hidden}#room.kb{padding-bottom:0}#room.kb #menu{bottom:66px}
+#room>.rh,#room>.pill{flex:none}#room #chat{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.chatting,html.chatting body{overflow:hidden;overscroll-behavior:none}
 </style></head><body class="diary"><div class="stars" id="stars"></div><header><div><h1><span id="logo" style="display:contents"></span>一起暈船吧，姊妹！</h1><button id="tc" data-a="cycle" aria-label="切換主題"><i></i></button></div></header>
 <main>
 
@@ -125,7 +137,7 @@ header h1{margin:0;font-size:1.05rem;white-space:nowrap;overflow:hidden;gap:8px}
 <div id="paper" hidden><div class="row" style="justify-content:center"><u id="ndate"></u><button data-a="nclose" style="margin-left:auto" aria-label="關閉">✕</button></div><textarea id="nt" placeholder="Write something..."></textarea><div id="nimgs"></div><div class="row"><button data-a="ntime">🕒 插入當下時間</button><button data-a="nphoto">📷 插入照片</button><input type="file" accept="image/*" id="nfile" hidden><button class="p" data-a="nsave" style="margin-left:auto">✓ 完成儲存</button></div></div>
 <div id="room" hidden><div class="rh" id="rhead"></div><div id="chat"></div>
 <div id="menu" hidden><button data-a="mbg">更換聊天室背景圖</button><label>3 秒後顯示已讀 <input type="checkbox" id="seen"></label><button data-a="mav">上傳頭像照片</button><button data-a="memo">改回 Emoji 頭像</button><button data-a="pdel">刪除對象</button></div>
-<div class="pill"><button class="cam" data-a="shot" aria-label="拍照或選照片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><input id="msg" autocomplete="off" placeholder="發送報備訊息..."><button class="ib send" data-a="send">發送</button><button class="ib idle" data-a="shot" aria-label="傳照片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="M4 18l5-5 4 4 3-3 5 5"/></svg></button><button class="ib idle" data-a="more" aria-label="更多"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button></div>
+<div class="pill"><button class="cam" data-a="shot" aria-label="拍照或選照片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><input id="msg" autocomplete="off" enterkeyhint="send" placeholder="發送報備訊息..."><button class="ib send" data-a="send">發送</button><button class="ib idle" data-a="shot" aria-label="傳照片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="M4 18l5-5 4 4 3-3 5 5"/></svg></button><button class="ib idle" data-a="more" aria-label="更多"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button></div>
 <input type="file" accept="image/*" id="photo" hidden><input type="file" accept="image/*" id="cbg" hidden><input type="file" accept="image/*" id="avf" hidden></div>
 <div id="apm" hidden></div>
 <nav id="nav"></nav>
@@ -169,7 +181,7 @@ let flt='all';
 function people(){$('#filters').innerHTML=[['all','全部'],['on','暈船中'],['off','已下船']].map(([k,n])=>`<button class="${flt==k?'p':''}" data-a="filter" data-i="${k}">${n}</button>`).join('')+'<button data-a="addf" style="margin-left:auto">＋ 新增對象</button>';
 $('#people').innerHTML=S.people.filter(p=>flt=='all'||(flt=='off')==!!p.stamped).map(p=>{const m=p.msgs[p.msgs.length-1],i=esc(p.id);return`<div class="dm">${avatar(p)}<button class="go" data-a="pick" data-i="${i}"><b>${esc(p.name)}</b> <small>${esc(p.tag)}<br>${m?esc(m.t||'📷 照片'):'還沒有報備'}</small></button><button data-a="cam" data-i="${i}" aria-label="發限動">📷</button></div>`}).join('')||'<p><small>這裡還沒有人。</small></p>';hydrate($('#people'));
 $('#lp').innerHTML='<option value="">不指定對象</option>'+S.people.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');$('#cpn').innerHTML=$('#lp').innerHTML;chat()}
-async function chat(){const p=P();$('#room').hidden=!p;$('#list').hidden=!!p;$('#menu').hidden=true;if(!p)return;const lock=!!p.stamped;
+async function chat(){const p=P();$('#room').hidden=!p;document.documentElement.classList.toggle('chatting',!!p);$('#list').hidden=!!p;$('#menu').hidden=true;if(!p)return;const lock=!!p.stamped;
 $('#rhead').innerHTML=`<button class="sm" data-a="back" aria-label="返回">&lt;</button>${avatar(p)}<div class="who"><b>${esc(p.name)}</b><br><small>${lock?'已下船':'暈船中'}</small></div><button class="${lock?'sm':'p'}" data-a="${lock?'unboard':'board'}">${lock?'撕除印章':'🚢 宣布下船'}</button>`;hydrate($('#rhead'));
 const L=p.msgs,time=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),br=i=>!L[i-1]||L[i]&&(L[i].at-L[i-1].at>3e5||day(L[i].at)!=day(L[i-1].at));
 const c=$('#chat');c.innerHTML=L.map((m,i)=>(br(i)?`<div class="ts">${day(m.at)==day()?'':new Date(m.at).toLocaleDateString()+' '}${time(m.at)}</div>`:'')+(m.img?`<img class="ph" data-img="${esc(m.img)}" data-url="${esc(m.url)}" alt="照片">`:'')+(m.t?`<div class="m ${!br(i)||m.img?'up':''} ${L[i+1]&&!br(i+1)&&!L[i+1].img?'dn':''}">${esc(m.t)}</div>`:'')).join('')+(L.length&&L[L.length-1].read?'<div class="rd">已讀</div>':'')+(p.note||p.relapse?`<div class="ts">${p.note?'事後吐槽：'+esc(p.note):''} ${p.relapse?'復發 '+(+p.relapse)+' 次':''}</div>`:'');
@@ -178,8 +190,18 @@ hydrate(c);c.scrollTop=c.scrollHeight;
 const u=await url('bg_'+p.id);if(p.id==cur)c.style.backgroundImage=u?`url(${u})`:''}
 const typing=()=>$('.pill').classList.toggle('typing',!!$('#msg').value.trim());
 function post(extra){const p=P();if(!p||p.stamped)return;const m={id:uid(),t:'',at:Date.now(),...extra};p.msgs.push(m);save();people();if(S.seen)setTimeout(()=>{m.read=true;save();if(p.id==cur)chat()},3000)}
-function story(){clearTimeout(st);const s=$('#story'),m=sl[si];if(!m){s.className='';return}s.className='on';s.innerHTML=`<div id="bars">${sl.map((_,i)=>`<i class="${i<si?'d':i==si?'c':''}"></i>`).join('')}</div><div style="text-align:center">${pic(m)}<p>${esc(m.t)}</p><small>${new Date(m.at).toLocaleString()}</small></div><button style="position:absolute;bottom:30px" data-a="close">關閉</button>`;hydrate(s);st=setTimeout(()=>{si++;story()},4000)}
-$('#story').onclick=e=>{if(e.target.dataset.a)return;si=Math.max(0,si+(e.clientX<innerWidth/2?-1:1));story()};
+let sp;const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?'剛剛':m<60?m+' 分鐘前':m<1440?(m/60|0)+' 小時前':(m/1440|0)+' 天前'};
+function story(){const s=$('#story'),m=sl[si];s.removeAttribute('style');if(!m){s.className='';s.innerHTML='';return}s.className='on';
+s.innerHTML=`<img class="full" data-img="${esc(m.img)}" data-url="${esc(m.url)}" alt="限動照片"><div class="shade"></div><div id="bars">${sl.map((_,i)=>`<i class="${i<si?'d':i==si?'c':''}"></i>`).join('')}</div><div class="hd"><span class="face">${face(sp)}</span><b>${esc(sp.name)}</b><small>${ago(m.at)}</small><button data-a="close" aria-label="關閉">✕</button></div>${m.t?`<div class="cap">${esc(m.t)}</div>`:''}`;hydrate(s)}
+{const s=$('#story');let x0,y0,dy=0,t0=0,skip=false;
+s.addEventListener('animationend',e=>{if(e.target.matches('#bars i.c')){si++;story()}});
+s.addEventListener('touchstart',e=>{if(e.target.closest('[data-a]'))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;dy=0;t0=Date.now();skip=false;s.classList.remove('back');s.classList.add('hold')},{passive:true});
+s.addEventListener('touchmove',e=>{if(y0==null)return;e.preventDefault();const x=e.touches[0].clientX-x0,y=e.touches[0].clientY-y0;if(Math.hypot(x,y)>10)skip=true;dy=y>Math.abs(x)?y:0;s.style.transform=`translateY(${dy}px) scale(${Math.max(.82,1-dy/1500)})`;s.style.borderRadius=dy?'24px':''},{passive:false});
+const end=e=>{if(y0==null)return;y0=null;if(Date.now()-t0>300)skip=true;s.classList.add('back');
+if(e.type=='touchend'&&dy>80){skip=true;s.style.transform='translateY(100%) scale(.82)';s.style.opacity=0;setTimeout(()=>{sl=[];skip=false;story()},220)}else{s.style.transform='';s.style.borderRadius='';s.classList.remove('hold')}};
+s.addEventListener('touchend',end);s.addEventListener('touchcancel',end);
+s.onclick=e=>{if(e.target.closest('[data-a]'))return;if(skip){skip=false;return}if(e.clientX<innerWidth*.35)si=Math.max(0,si-1);else si++;story()};
+s.oncontextmenu=e=>e.preventDefault()}
 
 const SLOGAN=['還不是寶貝，但什麼都想報備？','到底是先有寶貝才報備，還是先報備才有寶貝？'];
 const key=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
@@ -287,7 +309,7 @@ qedit:i=>{const q=S.quotes.find(q=>q.id==i),t=prompt('編輯金句',q.text);if(t
 padd:()=>{const name=$('#pn').value.trim();if(!name)return;cur=uid();S.people.push({id:cur,name,tag:$('#pt').value,av:$('#pa').value||'🙂',msgs:[]});$('#pn').value=$('#pa').value='';people()},
 pick:i=>{cur=i;chat()},pdel:async()=>{if(!confirm('刪除此對象與聊天紀錄？'))return;for(const k of P().msgs.map(m=>m.img).concat('bg_'+cur,P().pic))if(k)await idb('readwrite',s=>s.delete(k));S.people=S.people.filter(p=>p.id!=cur);cur=null;save();people()},
 send:()=>{const t=$('#msg').value.trim();if(t&&P()){$('#msg').value='';typing();post({t})}},
-story:i=>{sl=S.people.find(p=>p.id==i).msgs.filter(m=>m.img);si=0;story()},close:()=>{sl=[];story()},
+story:i=>{sp=S.people.find(p=>p.id==i);sl=sp.msgs.filter(m=>m.img);si=0;story()},close:()=>{sl=[];story()},
 tadd:()=>{let t=prompt('新標籤名稱')?.trim();if(!t)return;t='#'+t.replace(/^#/,'');if(!S.tags.includes(t))S.tags.push(t);week()},
 log:()=>{S.logs.push({t:Date.now(),pid:$('#lp').value,score:+$('#score').value,tags:[...document.querySelectorAll('#tags :checked')].map(c=>c.value)});week()},
 theme:i=>{S.theme=i;theme()},treset:()=>{delete S.colors[S.theme];theme()},
@@ -308,5 +330,11 @@ $('#seen').onchange=e=>{S.seen=e.target.checked;save()};
 $('#chat').onclick=()=>$('#menu').hidden=true;
 $('#chat').addEventListener('load',e=>{const c=$('#chat');c.scrollTop=c.scrollHeight},true);
 $('#avf').onchange=e=>{const f=e.target.files[0],p=P();e.target.value='';if(!f||!p)return;const im=new Image(),src=URL.createObjectURL(f);im.onload=()=>{const c=document.createElement('canvas'),n=Math.min(im.width,im.height);c.width=c.height=320;c.getContext('2d').drawImage(im,(im.width-n)/2,(im.height-n)/2,n,n,0,0,320,320);URL.revokeObjectURL(src);c.toBlob(async b=>{const id=uid(),old=p.pic;await idb('readwrite',s=>s.put(b,id));urls[id]=URL.createObjectURL(b);p.picUrl=await upload(b);p.pic=id;if(old)idb('readwrite',s=>s.delete(old));save();people()},'image/jpeg',.9)};im.onerror=()=>alert('這張照片讀不出來，換一張試試。');im.src=src};
+{const vv=window.visualViewport,r=$('#room'),m=$('#msg');let full=0,w=0;
+const fit=()=>{if(!vv)return;if(vv.width!=w){w=vv.width;full=0}full=Math.max(full,vv.height);const kb=document.activeElement==m&&full-vv.height>100;r.classList.toggle('kb',kb);
+if(vv.scale>1.01)return;r.style.height=vv.height+'px';r.style.top=vv.offsetTop+'px';const c=$('#chat');c.scrollTop=c.scrollHeight};
+if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
+const later=()=>[50,300,600].forEach(t=>setTimeout(fit,t));m.addEventListener('focus',later);m.addEventListener('blur',later);
+document.querySelector('[data-a=send]').addEventListener('mousedown',e=>e.preventDefault())}
 setInterval(vault,30000);all();
 </script></body></html>
